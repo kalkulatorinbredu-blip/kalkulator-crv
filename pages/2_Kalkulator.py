@@ -115,17 +115,16 @@ if df_rodowody is not None:
     glebokosc_analizy = mapowanie_glebokosci[prog]
 
     st.header("Krok 1: Twoje stado")
-    szukaj_buhaja = st.text_input(...)
-    wszystkie_nazwy = sorted(...)
-    juz_wybrane = st.session_state.get(...)
+    szukaj_buhaja = st.text_input("Wpisz min. 2 znaki nazwy buhaja, aby przeszukać całą bazę:")
+    wszystkie_nazwy = sorted([str(k) for k in nazwa_to_id_map.keys() if k is not None and str(k).strip() != "" and str(k).lower() != "nan"])
+    juz_wybrane = st.session_state.get("wybrane_nazwy_stado", [])
     if len(szukaj_buhaja.strip()) >= 2:
         fraza = szukaj_buhaja.strip().lower()
-        opcje_buhajow = sorted(...)
+        opcje_buhajow = sorted(set(juz_wybrane + [n for n in wszystkie_nazwy if fraza in n.lower()]))
     else:
-        opcje_buhajow = sorted(...)
-    wybrane_nazwy = st.multiselect(...)
+        opcje_buhajow = sorted(set(juz_wybrane + wszystkie_nazwy[:500]))
+    wybrane_nazwy = st.multiselect("Wybierz buhaje obecnie używane w stadzie:", opcje_buhajow, key="wybrane_nazwy_stado")
 
-    st.header("Krok 2: Kryteria selekcji")
 
     st.header("Krok 2: Kryteria selekcji")
     c1, c2 = st.columns(2)
